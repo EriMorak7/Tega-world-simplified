@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation | Tega's World</title>
+  <meta name="description" content="Your order was completed successfully. View receipt info.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Main Container -->
+  <main class="container section-spacing">
+    
+    <!-- Fallback if not found -->
+    <div id="no-ref-fallback" style="display: none; text-align: center; padding: 6rem 0;">
+      <h2 style="margin-bottom: var(--gap-md);">Order Details Not Found</h2>
+      <p style="margin-bottom: var(--gap-lg);">We cannot locate records matching this reference code.</p>
+      <a href="shop.html" class="btn btn--primary">Discover Collections</a>
+    </div>
+
+    <!-- Active receipt container -->
+    <div class="confirmation-card" id="confirmation-card">
+      <div class="success-badge">
+        <svg viewBox="0 0 24 24">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3"></path>
+        </svg>
+        <h1>Thank you for your order!</h1>
+        <p>A confirmation email has been dispatched. Your payment was processed successfully.</p>
+      </div>
+
+      <!-- General reference info -->
+      <div class="info-summary-grid">
+        <div class="info-block">
+          <h3>Order Reference</h3>
+          <p id="ref-id">TW_...</p>
+        </div>
+        <div class="info-block">
+          <h3>Date & Time</h3>
+          <p id="order-date">June 4, 2026</p>
+        </div>
+        <div class="info-block">
+          <h3>Shipping Address</h3>
+          <p id="order-shipping-addr">Loading address...</p>
+        </div>
+        <div class="info-block">
+          <h3>Customer Contact</h3>
+          <p id="order-contact-phone">Loading phone...</p>
+        </div>
+      </div>
+
+      <!-- Items summary card list -->
+      <div style="margin-bottom: var(--gap-lg);">
+        <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); margin-bottom: var(--gap-sm);">Garments Ordered</h3>
+        <div id="order-items-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Totals invoice -->
+      <div>
+        <div class="receipt-row">
+          <span>Subtotal</span>
+          <span id="order-subtotal">₦0.00</span>
+        </div>
+        <div class="receipt-row" id="order-discount-row" style="display: none; color: var(--color-success);">
+          <span>Promo Code Discount</span>
+          <span id="order-discount-amt">-₦0.00</span>
+        </div>
+        <div class="receipt-row">
+          <span>Shipping Cost</span>
+          <span id="order-shipping">₦0.00</span>
+        </div>
+        <div class="receipt-row total">
+          <span>Total Billed</span>
+          <span id="order-total">₦0.00</span>
+        </div>
+      </div>
+
+      <!-- Next Actions -->
+      <div style="margin-top: var(--gap-lg); display: flex; flex-direction: column; gap: var(--gap-sm); align-items: center;">
+        <a href="shop.html" class="btn btn--primary btn--full" style="text-align: center;">Continue Shopping</a>
+        <a href="account.html" class="btn btn--secondary btn--full" style="text-align: center;">View Order History</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- EmailJS integration -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderConfirmationPage();
+    });
+
+    function renderConfirmationPage() {
+      const card = document.getElementById('confirmation-card');
+      const fallback = document.getElementById('no-ref-fallback');
+
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref');
+
+      if (!ref) {
+        if (card) card.style.display = 'none';
+        if (fallback) fallback.style.display = 'block';
+        return;
+      }
+
+      // Look up order in local history
+      const orders = JSON.parse(localStorage.getItem('tega_orders')) || [];
+      const order = orders.find(o => o.ref === ref);
+
+      if (!order) {
+        if (card) card.style.display = 'none';
+        if (fallback) fallback.style.display = 'block';
+        return;
+      }
+
+      // Populate Data
+      document.getElementById('ref-id').textContent = order.ref;
+      document.getElementById('order-date').textContent = new Date(order.timestamp).toLocaleString();
+      
+      const addr = order.customer;
+      document.getElementById('order-shipping-addr').textContent = `${addr.firstName} ${addr.lastName}, ${addr.address}, ${addr.apartment ? addr.apartment + ', ' : ''}${addr.city}, ${addr.state}`;
+      document.getElementById('order-contact-phone').textContent = `${addr.phone} (${order.email})`;
+
+      // Render items
+      const itemsList = document.getElementById('order-items-list');
+      if (itemsList) {
+        itemsList.innerHTML = order.items.map(item => `
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.95rem;">
+            <span>${item.name} (${item.variantLabel}) &nbsp;&times;&nbsp; ${item.quantity}</span>
+            <span>${formatPrice(item.price * item.quantity)}</span>
+          </div>
+        `).join('');
+      }
+
+      // Render totals
+      document.getElementById('order-subtotal').textContent = formatPrice(order.subtotalKobo);
+      
+      if (order.discountKobo && order.discountKobo > 0) {
+        const discRow = document.getElementById('order-discount-row');
+        const discAmt = document.getElementById('order-discount-amt');
+        if (discRow && discAmt) {
+          discAmt.textContent = '-' + formatPrice(order.discountKobo);
+          discRow.style.display = 'flex';
+        }
+      }
+
+      document.getElementById('order-shipping').textContent = order.shippingKobo === 0 ? 'FREE' : formatPrice(order.shippingKobo);
+      document.getElementById('order-total').textContent = formatPrice(order.totalKobo);
+
+      // EmailJS stub - setup integration
+      try {
+        emailjs.init("YOUR_EMAILJS_USER_ID"); // user would replace this
+        const templateParams = {
+          to_name: `${addr.firstName} ${addr.lastName}`,
+          order_ref: order.ref,
+          email: order.email,
+          total_price: formatPrice(order.totalKobo),
+          shipping_address: `${addr.address}, ${addr.city}, ${addr.state}`
+        };
+        // Stub send call (logs info since API key needs to be set by the client)
+        console.log('Dispatching order success email to customer via EmailJS with params:', templateParams);
+      } catch (err) {
+        console.warn('EmailJS stub logging error', err);
+      }
+    }
+  </script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
+
+

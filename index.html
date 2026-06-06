@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tega's World | Luxury Contemporary Nigerian Fashion</title>
+  <meta name="description" content="Discover premium contemporary Nigerian fashion. High-end dresses, sets, outerwear and handcrafted statement accessories made in Lagos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <main>
+    <!-- Hero Section Banner -->
+    <section class="hero-banner">
+    <div class="hero-content" data-reveal>
+      <p>Luxury Modern Heritage</p>
+      <h1>Redefining West African Contemporary Style</h1>
+      <a href="shop.html" class="btn btn--primary" style="background-color: var(--color-accent); color: var(--color-primary); font-weight: bold;">Shop The Collection</a>
+    </div>
+  </section>
+
+  <!-- Editorial Section Brand Narrative -->
+  <section class="editorial-section">
+    <div class="editorial-content" data-reveal>
+      <span class="editorial-subtitle">The Art of Storytelling</span>
+      <h2>"Our clothing carries the lineage of hand-woven Aso-Oke & dye-craft traditions, tailored for global modern citizens."</h2>
+      <p>Every garment represents a collaboration between our Lagos atelier design crew and local Yoruba craft dye masters in Abeokuta. We weave cultural narratives into daily luxury wear.</p>
+      <a href="about.html" class="btn btn--secondary" style="border-color: var(--color-accent); color: var(--color-accent);">Read Heritage Story</a>
+    </div>
+  </section>
+
+  <!-- Categories Highlights Grid -->
+  <section class="container section-spacing">
+    <div class="category-grid">
+      <!-- Category Item 1 -->
+      <a href="shop.html?category=dresses" class="category-card" data-reveal>
+        <img src="https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=800&q=80" alt="Silk boubou dresses">
+        <div class="category-card__info">
+          <h3>The Silk Dresses</h3>
+          <span class="category-card__link">Discover Silk</span>
+        </div>
+      </a>
+      
+      <!-- Category Item 2 -->
+      <a href="shop.html?category=outerwear" class="category-card" data-reveal data-reveal-delay="2">
+        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80" alt="Tailored Ankara Blazers">
+        <div class="category-card__info">
+          <h3>Heritage Jackets</h3>
+          <span class="category-card__link">View Outerwear</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Products Slider Grid -->
+  <section class="container section-spacing" style="border-top: 1px solid var(--color-border);">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--gap-lg);">
+      <div>
+        <span class="editorial-subtitle">Curated Drops</span>
+        <h2 style="font-size: 2rem; font-weight: 500;">Featured Arrivals</h2>
+      </div>
+      <a href="shop.html" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; text-decoration: underline;">Shop All</a>
+    </div>
+
+    <!-- Product Card Grid -->
+    <div class="product-grid" id="featured-products-container">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Testimonials Carousel slider -->
+  <section class="container section-spacing" style="border-top: 1px solid var(--color-border);">
+    <div style="text-align: center; margin-bottom: var(--gap-lg);">
+      <span class="editorial-subtitle">Customer Voices</span>
+      <h2 style="font-size: 2rem; font-weight: 500;">As Seen On Our Global Family</h2>
+    </div>
+
+    <div class="testimonials-carousel">
+      <!-- Testimonial 1 -->
+      <div class="testimonial-slide">
+        <p class="testimonial-quote">"The Aisha Silk Midi Dress is stunning. The cut is flattering, the silk is heavy and expensive-feeling. I got compliments all night at the gallery opening in London."</p>
+        <span class="testimonial-author">&mdash; Funmi O., London</span>
+      </div>
+      
+      <!-- Testimonial 2 -->
+      <div class="testimonial-slide">
+        <p class="testimonial-quote">"The Sade Ankara Blazer fits beautifully. The tailoring details on the shoulders are impeccable, and the prints are vibrant and rich. Worth every Naira."</p>
+        <span class="testimonial-author">&mdash; Amina Y., Abuja</span>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-slide">
+        <p class="testimonial-quote">"Absolutely love the Tiwa Adire Dress. The hand-dyed indigo color has a depth that machine printing just cannot replicate. A true work of art."</p>
+        <span class="testimonial-author">&mdash; Chioma A., Lagos</span>
+      </div>
+    </div>
+  </section>
+  <!-- Newsletter Section -->
+  <section class="container section-spacing" style="text-align: center; max-width: 600px; margin: 0 auto; margin-bottom: var(--gap-xl);" data-reveal>
+    <span class="editorial-subtitle">Stay Connected</span>
+    <h2 style="margin-bottom: var(--gap-sm);">Join the Inner Circle</h2>
+    <p style="color: var(--color-text-muted); margin-bottom: var(--gap-lg);">Subscribe to receive early access to new collection drops, campaigns, and exclusive updates.</p>
+    <form class="newsletter-form" style="display: flex; gap: var(--gap-sm); flex-wrap: wrap; justify-content: center;">
+      <input type="email" placeholder="Your Email Address" required style="flex: 1; min-width: 250px; padding: 1rem; border: 1px solid var(--color-border); background: transparent; font-family: var(--font-body); outline: none;">
+      <button type="submit" class="btn btn--primary">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Instagram Preview Section -->
+  <section class="container section-spacing" style="border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); margin-bottom: var(--gap-lg);">
+    <div style="text-align: center; margin-bottom: var(--gap-lg);">
+      <span class="editorial-subtitle">Social Feed</span>
+      <h2 style="font-size: 2rem; font-weight: 500;">Join #TegasWorld</h2>
+      <p style="margin-top: 0.25rem;">Follow our journey on Instagram for styling edits and campaign drops.</p>
+    </div>
+
+    <div class="instagram-grid">
+      <a href="#" class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=500&q=80" alt="Tega Style post">
+        <div class="instagram-overlay"><span>View Post</span></div>
+      </a>
+      <a href="#" class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=500&q=80" alt="Tega Style post">
+        <div class="instagram-overlay"><span>View Post</span></div>
+      </a>
+      <a href="#" class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=500&q=80" alt="Tega Style post">
+        <div class="instagram-overlay"><span>View Post</span></div>
+      </a>
+      <a href="#" class="instagram-item">
+        <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=500&q=80" alt="Tega Style post">
+        <div class="instagram-overlay"><span>View Post</span></div>
+      </a>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // Inline loading of featured arrivals
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('featured-products-container');
+      if (!container) return;
+
+      const featured = getFeaturedProducts();
+      container.innerHTML = featured.map(product => {
+        const isSale = product.compareAtPrice && product.compareAtPrice > product.price;
+        const saleBadge = isSale ? `<span class="badge--sale">Sale</span>` : '';
+        const newBadge = product.isNew ? `<span class="badge--new">New</span>` : '';
+        const imageToUse = product.images && product.images[0] ? product.images[0] : 'https://placehold.co/600x800?text=Premium+Fashion';
+
+        return `
+          <a href="product.html?id=${product.id}" class="product-card">
+            <div class="product-card__image-wrap">
+              <img src="${imageToUse}" alt="${product.name}" loading="lazy">
+              ${saleBadge}
+              ${newBadge}
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__name">${product.name}</h3>
+              <div class="product-card__price">
+                <span class="price">${formatPrice(product.price)}</span>
+                ${isSale ? `<span class="price--compare">${formatPrice(product.compareAtPrice)}</span>` : ''}
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    });
+  </script>
+</body>
+</html>
+
+

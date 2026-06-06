@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Profile & Order History | Tega's World</title>
+  <meta name="description" content="View your order receipt logs on this browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Main Container -->
+  <main class="container section-spacing">
+    <div class="account-layout">
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--gap-lg); flex-wrap: wrap;">
+        <h1 class="account-title" style="margin-bottom: 0;">Order History</h1>
+        <button class="btn btn--secondary" id="clear-history-btn" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Clear Log</button>
+      </div>
+
+      <!-- Account Orders Log Area -->
+      <div id="orders-history-container">
+        <!-- Loaded via account.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
+
+

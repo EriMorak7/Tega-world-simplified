@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Tega's World</title>
+  <meta name="description" content="Detailed catalog item overview. Discover premium fabric details, care instructions and options.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Detail Content Section -->
+  <main class="container section-spacing">
+    
+    <!-- Empty Container for Error Handling -->
+    <div id="product-not-found" style="display: none; text-align: center; padding: 6rem 0;">
+      <h2 style="margin-bottom: var(--gap-md);">Product Not Found</h2>
+      <p style="margin-bottom: var(--gap-lg);">The product you are looking for does not exist or has been removed.</p>
+      <a href="shop.html" class="btn btn--primary">Back to Shop</a>
+    </div>
+
+    <!-- Product Display Area -->
+    <div class="product-detail-grid" id="product-detail-area">
+      
+      <!-- Left Column: Product Gallery -->
+      <div class="product-gallery">
+        <div class="main-image-wrap" id="main-image-container">
+          <img id="main-product-image" src="" alt="Product view">
+        </div>
+        <div class="thumbnail-row" id="thumbnail-row">
+          <!-- Thumbnail images populated by JS -->
+        </div>
+      </div>
+
+      <!-- Right Column: Product Detail Pane -->
+      <div class="product-info-panel">
+        
+        <!-- Breadcrumbs -->
+        <div class="breadcrumbs">
+          <a href="index.html">Home</a> &nbsp;/&nbsp;
+          <a href="shop.html">Collections</a> &nbsp;/&nbsp;
+          <span id="breadcrumb-current" style="color: var(--color-primary); font-weight: 500;">Item details</span>
+        </div>
+
+        <!-- Product Name & Pricing -->
+        <div>
+          <h1 class="detail-title" id="detail-title">Loading...</h1>
+          <div class="detail-price-row">
+            <span id="detail-price">₦0.00</span>
+            <span id="detail-compare-price" class="price--compare" style="display: none;">₦0.00</span>
+          </div>
+        </div>
+
+        <!-- Short Description -->
+        <p id="detail-description">Loading product description details...</p>
+
+        <hr style="border: 0; border-bottom: 1px solid var(--color-border);">
+
+        <!-- Color Selector Widget -->
+        <div class="variant-widget" id="color-selector-wrap">
+          <div class="selector-title">Color: <span id="selected-color-label" style="font-weight: 600; color: var(--color-primary);">Select Color</span></div>
+          <div class="variant-options" id="color-options-container">
+            <!-- Buttons populated by JS -->
+          </div>
+        </div>
+
+        <!-- Size Selector Widget -->
+        <div class="variant-widget" id="size-selector-wrap" style="margin-top: 0.5rem;">
+          <div class="selector-title">
+            <span>Size: <span id="selected-size-label" style="font-weight: 600; color: var(--color-primary);">Select Size</span></span>
+            <a href="size-guide.html" class="size-guide-link">Size Guide</a>
+          </div>
+          <div class="variant-options" id="size-options-container">
+            <!-- Buttons populated by JS -->
+          </div>
+        </div>
+
+        <!-- Quantity Widget -->
+        <div class="qty-widget" style="margin-top: 0.5rem;">
+          <div class="selector-title">Quantity</div>
+          <div class="qty-select">
+            <button class="qty-btn" id="qty-decrement-btn" aria-label="Decrease Quantity">&minus;</button>
+            <span class="qty-number" id="qty-number">1</span>
+            <button class="qty-btn" id="qty-increment-btn" aria-label="Increase Quantity">&plus;</button>
+          </div>
+        </div>
+
+        <!-- Action CTAs -->
+        <div class="action-buttons">
+          <button class="btn btn--primary btn--full" id="add-to-cart-btn" disabled>Select Variant</button>
+          <button class="wishlist-toggle-btn" id="wishlist-toggle-btn">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            Add to Wishlist
+          </button>
+        </div>
+
+        <!-- Details Accordion Section -->
+        <div style="margin-top: var(--gap-lg);">
+          <!-- Fabric accordion -->
+          <div class="accordion" id="accordion-fabric">
+            <button class="accordion__header">
+              Fabric & Composition
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__body">
+              <div class="accordion__content" id="detail-fabric">
+                Loading composition info...
+              </div>
+            </div>
+          </div>
+          
+          <!-- Care instructions accordion -->
+          <div class="accordion" id="accordion-care">
+            <button class="accordion__header">
+              Garment Care
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__body">
+              <div class="accordion__content" id="detail-care">
+                Loading care info...
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping accordion -->
+          <div class="accordion" id="accordion-shipping">
+            <button class="accordion__header">
+              Shipping & Returns
+              <span class="accordion__icon"></span>
+            </button>
+            <div class="accordion__body">
+              <div class="accordion__content">
+                <p style="margin-bottom: var(--gap-xs);"><strong>Nigeria Shipping:</strong> Complimentary courier delivery within Lagos on orders above ₦100,000. 1-2 business days for Lagos, 3-5 business days for other states.</p>
+                <p><strong>International Delivery:</strong> Standard express shipping via DHL (5-7 business days). Duties and taxes are paid by the recipient upon arrival. Returns are accepted within 7 days of delivery for unworn garments with tags attached.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Large Zoom Image Overlay -->
+  <div class="zoom-overlay" id="zoom-overlay">
+    <img id="zoom-overlay-img" src="" alt="Enlarged product view">
+  </div>
+
+  <!-- Toast Notification Message -->
+  <div class="toast-msg" id="toast-msg">Item added to cart</div>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/product.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
+
+

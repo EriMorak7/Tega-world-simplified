@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | Tega's World</title>
+  <meta name="description" content="Find answers to questions about sizing fits, Paystack billing, international shipments and custom fittings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Main Container -->
+  <main class="container section-spacing">
+    <div class="faq-layout">
+      
+      <div style="text-align: center; margin-bottom: var(--gap-xl);" data-reveal>
+        <span class="editorial-subtitle">Help Center</span>
+        <h1 style="font-size: 2.5rem; font-weight: 600; margin-bottom: 0.5rem;">Frequently Asked Questions</h1>
+        <p>Browse through quick solutions regarding sizes, custom fittings, shipping limits, and payment processing queries.</p>
+      </div>
+
+      <!-- Section 1: Shipping and Delivery -->
+      <div data-reveal>
+        <div class="faq-section-title">Shipping & Delivery</div>
+        
+        <div class="accordion">
+          <button class="accordion__header">How long does shipping take within Nigeria?<span class="accordion__icon"></span></button>
+          <div class="accordion__body">
+            <div class="accordion__content">
+              <p>Deliveries within Lagos are completed within 1-2 business days. Delivery to other Nigerian states (including Abuja, Port Harcourt, and Ibadan) takes 3-5 business days via standard courier services (GIG Logistics, Sendbox).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion__header">Do you ship internationally?<span class="accordion__icon"></span></button>
+          <div class="accordion__body">
+            <div class="accordion__content">
+              <p>Yes, we ship globally to over 150 countries via DHL Express. Delivery generally takes 5-7 business days. Duties, taxes, and import fees are calculated upon arrival in your country and are the responsibility of the customer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Payments & Security -->
+      <div data-reveal>
+        <div class="faq-section-title">Payments & Security</div>
+
+        <div class="accordion">
+          <button class="accordion__header">Is it safe to pay with Paystack?<span class="accordion__icon"></span></button>
+          <div class="accordion__body">
+            <div class="accordion__content">
+              <p>Absolutely. Paystack is one of Nigeria's leading secure payment processors and is PCI-DSS compliant. Your card credentials are encrypted and processed securely—Tega's World never stores or views your credit card information.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion__header">What payment methods are supported?<span class="accordion__icon"></span></button>
+          <div class="accordion__body">
+            <div class="accordion__content">
+              <p>Through the Paystack inline checkout, you can pay using local Nigerian debit cards, bank transfers, USSD code commands, or Apple Pay (where supported by your banking institution).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Sizing & Fittings -->
+      <div data-reveal>
+        <div class="faq-section-title">Sizing & Garment Care</div>
+
+        <div class="accordion">
+          <button class="accordion__header">Do you offer custom tailoring / bespoke fit modifications?<span class="accordion__icon"></span></button>
+          <div class="accordion__body">
+            <div class="accordion__content">
+              <p>Yes, custom hem lengths or custom sizing modifications are available on request for selected dresses and coordinate sets. Please send an inquiry through our <a href="contact.html" style="text-decoration: underline; font-weight: 500;">Contact Form</a> with your measurement requirements before placing an order.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion__header">How should I care for hand-dyed Adire garments?<span class="accordion__icon"></span></button>
+          <div class="accordion__body">
+            <div class="accordion__content">
+              <p>Because our Adire is artisanal and hand-dyed, a small amount of indigo dye transfer may occur during the first few washes. We strongly recommend dry cleaning for our silk-mix Adire garments. Cotton Adire can be hand-washed separately in cold water with mild detergent. Avoid bleach and dry out of direct sunlight.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // Accordion interaction triggers
+    document.addEventListener('DOMContentLoaded', () => {
+      const accordions = document.querySelectorAll('.accordion');
+      accordions.forEach(accordion => {
+        const header = accordion.querySelector('.accordion__header');
+        const body = accordion.querySelector('.accordion__body');
+        
+        if (header && body) {
+          header.addEventListener('click', () => {
+            const isOpen = accordion.classList.contains('is-open');
+            
+            // Close other accordions in the same view
+            accordions.forEach(acc => {
+              acc.classList.remove('is-open');
+              acc.querySelector('.accordion__body').style.maxHeight = null;
+            });
+
+            if (!isOpen) {
+              accordion.classList.add('is-open');
+              body.style.maxHeight = body.scrollHeight + 'px';
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+

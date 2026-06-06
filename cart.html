@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Tega's World</title>
+  <meta name="description" content="Review your selected items and prepare for checkout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Main Shopping Cart Container -->
+  <main class="container section-spacing">
+    <h1 class="cart-header-title">Shopping Cart</h1>
+
+    <!-- Empty State -->
+    <div class="empty-cart-state" id="empty-state" style="display: none;">
+      <h2>Your Cart is Empty</h2>
+      <p>It looks like you haven't added anything to your cart yet.</p>
+      <a href="shop.html" class="btn btn--primary">Discover Collections</a>
+    </div>
+
+    <!-- Active Cart Layout Grid -->
+    <div class="cart-grid" id="cart-content-grid">
+      
+      <!-- Left side: items table list -->
+      <div class="cart-items-panel">
+        <div class="cart-table-header">
+          <span>Product</span>
+          <span>Price</span>
+          <span>Quantity</span>
+          <span style="text-align: right;">Total</span>
+        </div>
+        <div id="cart-items-container">
+          <!-- Populated by cart page logic -->
+        </div>
+      </div>
+
+      <!-- Right side: order summary breakdown -->
+      <aside class="summary-widget">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">₦0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Shipping</span>
+          <span style="color: var(--color-success); font-weight: 500;">Calculated at checkout</span>
+        </div>
+        
+        <!-- Promo Coupon Panel -->
+        <div class="coupon-box">
+          <input type="text" id="coupon-input" placeholder="Promo Code">
+          <button id="coupon-btn">Apply</button>
+        </div>
+        <div id="coupon-message" style="font-size: 0.8rem; margin-top: -0.5rem; margin-bottom: 0.5rem; display: none;"></div>
+
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="summary-total">₦0.00</span>
+        </div>
+
+        <div style="margin-top: var(--gap-lg); display: flex; flex-direction: column; gap: var(--gap-sm);">
+          <a href="checkout.html" class="btn btn--primary btn--full">Proceed to Checkout</a>
+          <a href="shop.html" class="btn btn--secondary btn--full" style="text-align: center;">Continue Shopping</a>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Inline cart rendering script since it's cart-page specific
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartPage();
+    });
+
+    function renderCartPage() {
+      const itemsContainer = document.getElementById('cart-items-container');
+      const emptyState = document.getElementById('empty-state');
+      const contentGrid = document.getElementById('cart-content-grid');
+      const subtotalEl = document.getElementById('summary-subtotal');
+      const totalEl = document.getElementById('summary-total');
+      const couponInput = document.getElementById('coupon-input');
+      const couponBtn = document.getElementById('coupon-btn');
+      const couponMsg = document.getElementById('coupon-message');
+
+      const cart = getCart();
+
+      if (cart.length === 0) {
+        if (contentGrid) contentGrid.style.display = 'none';
+        if (emptyState) emptyState.style.display = 'block';
+        return;
+      }
+
+      if (emptyState) emptyState.style.display = 'none';
+      if (contentGrid) contentGrid.style.display = 'grid';
+
+      let discountPercentage = 0;
+
+      // Populate Items
+      if (itemsContainer) {
+        itemsContainer.innerHTML = cart.map(item => {
+          const itemTotal = item.price * item.quantity;
+          const imageToUse = item.image ? item.image : 'https://placehold.co/600x800?text=Premium+Fashion';
+          return `
+            <div class="cart-item" data-id="${item.productId}" data-variant="${item.variantKey}">
+              <div class="cart-item__product">
+                <img class="cart-item__img" src="${imageToUse}" alt="${item.name}">
+                <div class="cart-item__details">
+                  <span class="cart-item__name"><a href="product.html?id=${item.productId}">${item.name}</a></span>
+                  <span class="cart-item__variant">Variant: ${item.variantLabel}</span>
+                  <span class="cart-item__remove-btn">Remove</span>
+                </div>
+              </div>
+              <div class="cart-item__price">${formatPrice(item.price)}</div>
+              <div class="cart-item__qty">
+                <button class="cart-item__qty-btn qty-minus">&minus;</button>
+                <span class="cart-item__qty-val">${item.quantity}</span>
+                <button class="cart-item__qty-btn qty-plus">&plus;</button>
+              </div>
+              <div class="cart-item__total">${formatPrice(itemTotal)}</div>
+            </div>
+          `;
+        }).join('');
+
+        // Bind Action Handlers
+        const itemRows = itemsContainer.querySelectorAll('.cart-item');
+        itemRows.forEach(row => {
+          const pId = row.getAttribute('data-id');
+          const vKey = row.getAttribute('data-variant');
+          
+          // Remove button
+          row.querySelector('.cart-item__remove-btn').addEventListener('click', () => {
+            removeFromCart(pId, vKey);
+            renderCartPage();
+          });
+
+          // Minus Button
+          row.querySelector('.qty-minus').addEventListener('click', () => {
+            const currentItem = getCart().find(item => item.productId === pId && item.variantKey === vKey);
+            if (currentItem) {
+              updateQuantity(pId, vKey, currentItem.quantity - 1);
+              renderCartPage();
+            }
+          });
+
+          // Plus Button
+          row.querySelector('.qty-plus').addEventListener('click', () => {
+            const currentItem = getCart().find(item => item.productId === pId && item.variantKey === vKey);
+            if (currentItem) {
+              updateQuantity(pId, vKey, currentItem.quantity + 1);
+              renderCartPage();
+            }
+          });
+        });
+      }
+
+      // Calculate and render totals
+      function calculateTotals() {
+        const subtotal = getCartTotal();
+        let total = subtotal;
+        
+        if (discountPercentage > 0) {
+          total = subtotal * (1 - (discountPercentage / 100));
+        }
+
+        if (subtotalEl) subtotalEl.textContent = formatPrice(subtotal);
+        if (totalEl) totalEl.textContent = formatPrice(total);
+        
+        // Cache discount info in sessionStorage for checkout
+        sessionStorage.setItem('tega_discount_pct', discountPercentage);
+      }
+
+      // Initial totals calculate
+      calculateTotals();
+
+      // Promo Code Validation Handler
+      if (couponBtn && couponInput && couponMsg) {
+        // Retrieve cached coupon if active
+        const activeCoupon = sessionStorage.getItem('tega_promo_code');
+        if (activeCoupon) {
+          couponInput.value = activeCoupon;
+          applyCoupon(activeCoupon);
+        }
+
+        couponBtn.addEventListener('click', () => {
+          const code = couponInput.value.trim().toUpperCase();
+          applyCoupon(code);
+        });
+      }
+
+      function applyCoupon(code) {
+        couponMsg.style.display = 'block';
+        if (code === 'LAGOSDEAL10') {
+          discountPercentage = 10;
+          couponMsg.textContent = 'Promo code applied: 10% discount!';
+          couponMsg.style.color = 'var(--color-success)';
+          sessionStorage.setItem('tega_promo_code', code);
+        } else if (code === 'TEGAWELCOME15') {
+          discountPercentage = 15;
+          couponMsg.textContent = 'Promo code applied: 15% discount!';
+          couponMsg.style.color = 'var(--color-success)';
+          sessionStorage.setItem('tega_promo_code', code);
+        } else if (code === '') {
+          discountPercentage = 0;
+          couponMsg.style.display = 'none';
+          sessionStorage.removeItem('tega_promo_code');
+        } else {
+          discountPercentage = 0;
+          couponMsg.textContent = 'Invalid promo code.';
+          couponMsg.style.color = 'var(--color-error)';
+          sessionStorage.removeItem('tega_promo_code');
+        }
+        calculateTotals();
+      }
+    }
+  </script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
+
+

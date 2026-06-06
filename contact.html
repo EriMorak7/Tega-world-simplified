@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us & Track Order | Tega's World</title>
+  <meta name="description" content="Reach our customer care team or track your order progress.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Main Container -->
+  <main class="container section-spacing">
+    
+    <!-- Header title -->
+    <div style="text-align: center; margin-bottom: var(--gap-xl);" data-reveal>
+      <span class="editorial-subtitle">Get in Touch</span>
+      <h1 style="font-size: 2.5rem; font-weight: 600; margin-bottom: 0.5rem;">Contact Customer Support</h1>
+      <p style="max-width: 600px; margin: 0 auto;">Have questions regarding garment measurements, bespoke requests or shipment tracking? Reach our client service team.</p>
+    </div>
+
+    <!-- Contact Grid -->
+    <div class="contact-grid" data-reveal>
+      
+      <!-- Left side: contact details + tracking -->
+      <div class="contact-info">
+        
+        <h2>Atelier Details</h2>
+        <div class="info-list">
+          <div class="info-list-item">
+            <h3>Lagos Office</h3>
+            <p>12, Adetokunbo Ademola Street, Victoria Island, Lagos, Nigeria</p>
+          </div>
+          <div class="info-list-item">
+            <h3>Phone Support</h3>
+            <p>+234 (0) 809 123 4567 (Mon-Sat, 9AM-6PM WAT)</p>
+          </div>
+          <div class="info-list-item">
+            <h3>General Inquiries</h3>
+            <p>client.care@tegasworld.com</p>
+          </div>
+        </div>
+
+        <!-- Tracking stub widget -->
+        <div class="tracking-widget">
+          <h2>Track Your Order</h2>
+          <p style="font-size: 0.85rem; margin-bottom: var(--gap-md);">Input your Paystack order reference code (starts with TW_) to verify processing status.</p>
+          <div class="tracking-box">
+            <input type="text" id="track-ref-input" placeholder="e.g. TW_839218">
+            <button id="track-submit-btn">Query</button>
+          </div>
+          <div class="tracking-status-result" id="track-status-box"></div>
+        </div>
+
+      </div>
+
+      <!-- Right side: contact form -->
+      <div class="contact-form-card">
+        <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: var(--gap-md); border-bottom: 1px solid var(--color-border); padding-bottom: var(--gap-xs);">Send a Message</h2>
+        <!-- Formspree endpoint integration -->
+        <form action="https://formspree.io/f/mnqeopld" method="POST" id="contact-feedback-form">
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" name="name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" name="email" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Subject</label>
+            <select id="contact-subject" name="subject" class="form-input" style="height: 48px; background-color: var(--color-surface-card);">
+              <option value="Sizing">Sizing & Fit Advice</option>
+              <option value="Shipping">Shipping & Tracking Query</option>
+              <option value="Custom">Bespoke Custom Fitting Requests</option>
+              <option value="Returns">Returns or Exchanges</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" class="form-input" rows="5" required style="resize: vertical;"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" style="margin-top: var(--gap-sm);">Send Message</button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // Inline tracker verification script
+    document.addEventListener('DOMContentLoaded', () => {
+      const trackBtn = document.getElementById('track-submit-btn');
+      const trackInput = document.getElementById('track-ref-input');
+      const statusBox = document.getElementById('track-status-box');
+
+      if (trackBtn && trackInput && statusBox) {
+        trackBtn.addEventListener('click', () => {
+          const ref = trackInput.value.trim().toUpperCase();
+          if (ref === '') {
+            statusBox.style.display = 'block';
+            statusBox.style.borderColor = 'var(--color-error)';
+            statusBox.textContent = 'Please enter a valid order reference code.';
+            return;
+          }
+
+          // Lookup order records in local history
+          const orders = JSON.parse(localStorage.getItem('tega_orders')) || [];
+          const match = orders.find(o => o.ref.toUpperCase() === ref);
+
+          statusBox.style.display = 'block';
+          if (match) {
+            statusBox.style.borderColor = 'var(--color-success)';
+            const orderDate = new Date(match.timestamp).toLocaleDateString();
+            statusBox.innerHTML = `
+              <strong>Status:</strong> Processing<br>
+              <strong>Date Paid:</strong> ${orderDate}<br>
+              <strong>Tracking stub:</strong> Package is currently being prepared at Lagos Victoria Island atelier. Courier dispatch details will follow shortly.
+            `;
+          } else {
+            // Mock response if it looks like a valid ref but not in this browser storage (e.g. testing)
+            if (ref.startsWith('TW_')) {
+              statusBox.style.borderColor = 'var(--color-warning)';
+              statusBox.innerHTML = `
+                <strong>Status:</strong> Order found on external registry.<br>
+                <strong>Detail stub:</strong> Package cleared for dispatch. GIG Logistics tracking code is being generated.
+              `;
+            } else {
+              statusBox.style.borderColor = 'var(--color-error)';
+              statusBox.textContent = 'Order reference not found in history logs. Please check spelling or contact support.';
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
+

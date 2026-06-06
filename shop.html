@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Collections | Tega's World</title>
+  <meta name="description" content="Explore luxury Nigerian apparel and artisanal accessories. Cowl neck silk midi dresses, hand-dyed adire wraps, tailored Ankara crop blazers and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Main Shop Interface -->
+  <main class="container section-spacing">
+    
+    <!-- Mobile Filter Toolbar -->
+    <div class="mobile-filter-bar">
+      <div class="mobile-filter-trigger" id="mobile-filter-btn">
+        <svg viewBox="0 0 24 24">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        Filters
+      </div>
+      <div class="shop-results-count" id="mobile-results-count">0 items</div>
+    </div>
+
+    <!-- Layout Grid -->
+    <div class="shop-layout">
+      
+      <!-- Backdrop for Mobile Sidebar -->
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <!-- Filters & Sorting Panel -->
+      <aside class="shop-sidebar" id="shop-sidebar">
+        <!-- Category Filter -->
+        <div class="sidebar-widget">
+          <h3>Category</h3>
+          <ul class="filter-list" id="category-filter-list">
+            <li class="filter-item is-active" data-category="all">
+              <span>All Collections</span>
+              <span class="filter-count" id="count-all">0</span>
+            </li>
+            <li class="filter-item" data-category="dresses">
+              <span>Dresses</span>
+              <span class="filter-count" id="count-dresses">0</span>
+            </li>
+            <li class="filter-item" data-category="sets">
+              <span>Co-ord Sets</span>
+              <span class="filter-count" id="count-sets">0</span>
+            </li>
+            <li class="filter-item" data-category="outerwear">
+              <span>Outerwear</span>
+              <span class="filter-count" id="count-outerwear">0</span>
+            </li>
+            <li class="filter-item" data-category="accessories">
+              <span>Accessories</span>
+              <span class="filter-count" id="count-accessories">0</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sorting Widget (Mobile View) -->
+        <div class="sidebar-widget" style="border-bottom: none;">
+          <h3>Sort By</h3>
+          <select class="sort-dropdown" id="sidebar-sort-select" style="width: 100%;">
+            <option value="newest">New In</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <!-- Mobile-only Apply/Close Button -->
+        <button class="btn btn--primary btn--full close-sidebar-btn" id="close-sidebar-btn" style="display: none;">Apply Filters</button>
+      </aside>
+
+      <!-- Products Feed -->
+      <section class="shop-content">
+        <!-- Desktop Header Actions -->
+        <div class="shop-header-actions">
+          <div class="shop-title">
+            <h1 id="shop-heading">All Collections</h1>
+            <div class="shop-results-count" id="desktop-results-count">0 items</div>
+          </div>
+          <div>
+            <select class="sort-dropdown" id="desktop-sort-select">
+              <option value="newest">New In</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Grid -->
+        <div class="product-grid" id="product-grid">
+          <!-- Populated by shop.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Core JavaScript Assets -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
+
+

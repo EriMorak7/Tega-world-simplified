@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Size Guide & Measurements | Tega's World</title>
+  <meta name="description" content="View our garment sizes conversion table. Toggle measurements between inches and centimeters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Main Container -->
+  <main class="container section-spacing">
+    <div class="size-layout">
+      
+      <div style="text-align: center; margin-bottom: var(--gap-xl);" data-reveal>
+        <span class="editorial-subtitle">Garment Fit Guidance</span>
+        <h1 style="font-size: 2.5rem; font-weight: 600; margin-bottom: 0.5rem;">Sizing & Measurement Guide</h1>
+        <p>Use our standard body measurement guide to find your perfect fit. Our coordinate sets and kaftans are designed with a relaxed, loose drape silhouette.</p>
+      </div>
+
+      <!-- Unit Toggler -->
+      <div class="size-toggle-wrap" data-reveal>
+        <button class="toggle-btn is-active" id="unit-inches-btn">Inches</button>
+        <button class="toggle-btn" id="unit-cm-btn">Centimeters</button>
+      </div>
+
+      <!-- Size Table -->
+      <table class="size-table" id="size-table-element" data-reveal>
+        <thead>
+          <tr>
+            <th>Size Label</th>
+            <th>Bust</th>
+            <th>Waist</th>
+            <th>Hips</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Inches data is default -->
+          <tr data-inches="XS" data-cm="XS">
+            <td><strong>XS</strong> (US 0-2 / UK 4-6)</td>
+            <td class="cell-bust" data-val-in="31 - 32.5" data-val-cm="79 - 83">31 - 32.5</td>
+            <td class="cell-waist" data-val-in="24 - 25.5" data-val-cm="61 - 65">24 - 25.5</td>
+            <td class="cell-hips" data-val-in="34 - 35.5" data-val-cm="86 - 90">34 - 35.5</td>
+          </tr>
+          <tr data-inches="S" data-cm="S">
+            <td><strong>S</strong> (US 4-6 / UK 8-10)</td>
+            <td class="cell-bust" data-val-in="33 - 35" data-val-cm="84 - 89">33 - 35</td>
+            <td class="cell-waist" data-val-in="26 - 28" data-val-cm="66 - 71">26 - 28</td>
+            <td class="cell-hips" data-val-in="36 - 38" data-val-cm="91 - 96">36 - 38</td>
+          </tr>
+          <tr data-inches="M" data-cm="M">
+            <td><strong>M</strong> (US 8-10 / UK 12-14)</td>
+            <td class="cell-bust" data-val-in="35.5 - 37.5" data-val-cm="90 - 95">35.5 - 37.5</td>
+            <td class="cell-waist" data-val-in="28.5 - 30.5" data-val-cm="72 - 77">28.5 - 30.5</td>
+            <td class="cell-hips" data-val-in="38.5 - 40.5" data-val-cm="97 - 103">38.5 - 40.5</td>
+          </tr>
+          <tr data-inches="L" data-cm="L">
+            <td><strong>L</strong> (US 12-14 / UK 16-18)</td>
+            <td class="cell-bust" data-val-in="38 - 40.5" data-val-cm="96 - 103">38 - 40.5</td>
+            <td class="cell-waist" data-val-in="31 - 33.5" data-val-cm="78 - 85">31 - 33.5</td>
+            <td class="cell-hips" data-val-in="41 - 43.5" data-val-cm="104 - 110">41 - 43.5</td>
+          </tr>
+          <tr data-inches="XL" data-cm="XL">
+            <td><strong>XL</strong> (US 16 / UK 20)</td>
+            <td class="cell-bust" data-val-in="41 - 43" data-val-cm="104 - 109">41 - 43</td>
+            <td class="cell-waist" data-val-in="34 - 36" data-val-cm="86 - 91">34 - 36</td>
+            <td class="cell-hips" data-val-in="44 - 46" data-val-cm="111 - 117">44 - 46</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Note about silhouette fits -->
+      <div style="background-color: #F8F5F2; padding: var(--gap-md); border-left: 2px solid var(--color-accent);" data-reveal>
+        <h3 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Silhouette fit notes</h3>
+        <p style="font-size: 0.9rem; line-height: 1.5;">Our Aisha Slip dress is designed to drape closely around the body, if you are between sizes we suggest sizing up. Co-ord sets and Kaftans are cut for a loose, relaxed drop. One-size statements (bucket hats, statements cuffs) are adjustable or made to fit average widths.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // Metric switcher
+    document.addEventListener('DOMContentLoaded', () => {
+      const inBtn = document.getElementById('unit-inches-btn');
+      const cmBtn = document.getElementById('unit-cm-btn');
+      const table = document.getElementById('size-table-element');
+
+      if (inBtn && cmBtn && table) {
+        const busts = table.querySelectorAll('.cell-bust');
+        const waists = table.querySelectorAll('.cell-waist');
+        const hips = table.querySelectorAll('.cell-hips');
+
+        inBtn.addEventListener('click', () => {
+          inBtn.classList.add('is-active');
+          cmBtn.classList.remove('is-active');
+          
+          busts.forEach(c => c.textContent = c.getAttribute('data-val-in'));
+          waists.forEach(c => c.textContent = c.getAttribute('data-val-in'));
+          hips.forEach(c => c.textContent = c.getAttribute('data-val-in'));
+        });
+
+        cmBtn.addEventListener('click', () => {
+          cmBtn.classList.add('is-active');
+          inBtn.classList.remove('is-active');
+
+          busts.forEach(c => c.textContent = c.getAttribute('data-val-cm'));
+          waists.forEach(c => c.textContent = c.getAttribute('data-val-cm'));
+          hips.forEach(c => c.textContent = c.getAttribute('data-val-cm'));
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
+

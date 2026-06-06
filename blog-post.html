@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal Post | Tega's World</title>
+  <meta name="description" content="Read our latest stories and craftsmanship insights.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Header Navigation Area -->
+  <div id="nav-placeholder"></div>
+
+  <!-- Main Container -->
+  <main class="container section-spacing">
+    <div class="post-layout">
+      
+      <!-- Fallback Error Area -->
+      <div id="blog-post-not-found" style="display: none; text-align: center; padding: 6rem 0;">
+        <h2 style="margin-bottom: var(--gap-md);">Article Not Found</h2>
+        <p style="margin-bottom: var(--gap-lg);">The journal article you are looking for does not exist or has been removed.</p>
+        <a href="blog.html" class="btn btn--primary">Back to Journal</a>
+      </div>
+
+      <!-- Active Article content area -->
+      <div id="blog-post-detail">
+        <!-- Breadcrumbs -->
+        <div class="breadcrumbs" style="margin-bottom: var(--gap-lg);">
+          <a href="index.html">Home</a> &nbsp;/&nbsp;
+          <a href="blog.html">Journal</a> &nbsp;/&nbsp;
+          <span id="blog-breadcrumb-current" style="color: var(--color-primary); font-weight: 500;">Article Details</span>
+        </div>
+
+        <div class="post-header">
+          <div class="post-meta">
+            <span id="post-category">Category</span>
+            <span>&bull;</span>
+            <span id="post-date">Date</span>
+          </div>
+          <h1 class="post-title" id="post-title">Loading Article...</h1>
+        </div>
+
+        <div class="post-hero-image-wrap">
+          <img id="post-hero-image" src="" alt="Article view">
+        </div>
+
+        <!-- Rendered Text markup content -->
+        <article class="post-content" id="post-body-content">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+
+      <div style="margin-top: var(--gap-xl); border-top: 1px solid var(--color-border); padding-top: var(--gap-lg); text-align: center;">
+        <a href="blog.html" class="btn btn--secondary">Back to Journal</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Navigation Area -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/blog.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
